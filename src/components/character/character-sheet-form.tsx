@@ -113,7 +113,38 @@ export function CharacterSheetForm({ campaignId, initialData, readOnly = false, 
 
       {/* Basic Info */}
       <Section title="Informações Básicas">
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+        <div className="flex gap-5 mb-5">
+          {/* Portrait */}
+          <div className="flex flex-col items-center gap-2 flex-shrink-0">
+            <div className="relative w-28 h-36 rounded-xl overflow-hidden border-2 border-amber-600/40 bg-zinc-800 shadow-lg shadow-black/40 group">
+              {data.appearance?.portrait ? (
+                <img
+                  src={data.appearance.portrait}
+                  alt="Retrato do personagem"
+                  className="w-full h-full object-cover"
+                  onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+                />
+              ) : (
+                <div className="w-full h-full flex flex-col items-center justify-center text-zinc-600">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="w-10 h-10 mb-1 opacity-40" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                  </svg>
+                  <span className="text-xs opacity-40">Sem retrato</span>
+                </div>
+              )}
+              <div className="absolute inset-0 rounded-xl ring-1 ring-inset ring-amber-600/20 pointer-events-none" />
+            </div>
+            {!readOnly && (
+              <input
+                className="w-28 text-xs bg-zinc-900 border border-zinc-700 rounded-md px-2 py-1.5 text-zinc-400 placeholder:text-zinc-700 focus:outline-none focus:ring-1 focus:ring-amber-500"
+                placeholder="URL da imagem"
+                value={data.appearance?.portrait ?? ""}
+                onChange={(e) => update({ appearance: { ...data.appearance, portrait: e.target.value } })}
+              />
+            )}
+          </div>
+          {/* Fields grid */}
+          <div className="flex-1 grid grid-cols-2 md:grid-cols-3 gap-3">
           <Field label="Nome do Personagem">
             <input className={inputCls} value={data.characterName} onChange={(e) => update({ characterName: e.target.value })} disabled={readOnly} placeholder="Ex: Theron Ashwood" />
           </Field>
@@ -146,6 +177,7 @@ export function CharacterSheetForm({ campaignId, initialData, readOnly = false, 
           <Field label="Bônus de Proficiência">
             <input className={inputCls} type="number" value={data.proficiencyBonus} onChange={(e) => update({ proficiencyBonus: +e.target.value })} disabled={readOnly} />
           </Field>
+          </div>
         </div>
       </Section>
 

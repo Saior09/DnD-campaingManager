@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { CampaignInviteCode } from "@/components/campaigns/campaign-invite-code";
+import { CampaignActions } from "@/components/campaigns/campaign-actions";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -37,14 +38,23 @@ export default async function CampaignPage({ params }: PageProps) {
 
   return (
     <div className="p-8">
-      <div className="flex items-start justify-between mb-8">
-        <div>
+      <div className="flex items-start justify-between gap-6 mb-8">
+        <div className="flex-1">
           <div className="flex items-center gap-3 mb-1">
             <h1 className="text-2xl font-bold text-zinc-100">{campaign.name}</h1>
             <Badge variant={isGm ? "gm" : "player"}>{isGm ? "GM" : "Player"}</Badge>
           </div>
           {campaign.description && (
             <p className="text-zinc-400 mt-2 max-w-lg">{campaign.description}</p>
+          )}
+          {isGm && (
+            <div className="mt-4">
+              <CampaignActions
+                campaignId={id}
+                initialName={campaign.name}
+                initialDescription={campaign.description ?? null}
+              />
+            </div>
           )}
         </div>
         {isGm && <CampaignInviteCode inviteCode={campaign.inviteCode} campaignId={id} />}

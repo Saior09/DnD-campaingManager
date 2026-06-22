@@ -125,6 +125,7 @@ export interface Dnd5eCharacterData {
     eyes: string;
     skin: string;
     hair: string;
+    portrait: string;
   };
 
   otherProficiencies: string;
@@ -239,6 +240,7 @@ export const defaultDnd5eCharacter: Dnd5eCharacterData = {
     eyes: "",
     skin: "",
     hair: "",
+    portrait: "",
   },
 
   otherProficiencies: "",
