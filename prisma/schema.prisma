@@ -1,0 +1,86 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  memberships CampaignMember[]
+}
+
+model Campaign {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  inviteCode  String   @unique @default(cuid())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  members      CampaignMember[]
+  sessionNotes SessionNote[]
+}
+
+model CampaignMember {
+  id       String   @id @default(cuid())
+  role     Role     @default(PLAYER)
+  joinedAt DateTime @default(now())
+
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  campaignId String
+  campaign   Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+
+  character   Character?
+  playerNotes PlayerNote[]
+
+  @@unique([userId, campaignId])
+}
+
+enum Role {
+  GM
+  PLAYER
+}
+
+model Character {
+  id        String   @id @default(cuid())
+  system    String   @default("dnd5e")
+  data      Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  memberId String         @unique
+  member   CampaignMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+}
+
+model SessionNote {
+  id         String   @id @default(cuid())
+  title      String
+  content    String
+  sessionNum Int
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  campaignId String
+  campaign   Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+}
+
+model PlayerNote {
+  id        String   @id @default(cuid())
+  title     String
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  memberId String
+  member   CampaignMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+}

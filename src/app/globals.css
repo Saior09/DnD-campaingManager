@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-zinc-950 text-zinc-100;
+  }
+
+  * {
+    @apply border-zinc-800;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-zinc-900;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-zinc-700 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-zinc-600;
+  }
+}
+
+@layer components {
+  .section-header {
+    @apply text-xs font-semibold uppercase tracking-widest text-zinc-500 mb-3;
+  }
+
+  .stat-box {
+    @apply flex flex-col items-center justify-center bg-zinc-900 border border-zinc-700 rounded-lg p-3 gap-1;
+  }
+
+  .stat-label {
+    @apply text-xs text-zinc-500 font-medium uppercase tracking-wider;
+  }
+
+  .stat-value {
+    @apply text-2xl font-bold text-zinc-100;
+  }
+
+  .modifier-badge {
+    @apply text-sm font-semibold text-amber-400;
+  }
+}
