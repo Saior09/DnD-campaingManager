@@ -28,6 +28,7 @@ model Campaign {
 
   members      CampaignMember[]
   sessionNotes SessionNote[]
+  diceRolls    DiceRoll[]
 }
 
 model CampaignMember {
@@ -83,4 +84,23 @@ model PlayerNote {
 
   memberId String
   member   CampaignMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+}
+
+model DiceRoll {
+  id           String   @id @default(cuid())
+  userId       String
+  userName     String
+  label        String?
+  notation     String
+  numDice      Int
+  sides        Int
+  allRolls     Json
+  keptRolls    Json
+  droppedRolls Json
+  modifier     Int
+  total        Int
+  createdAt    DateTime @default(now())
+
+  campaignId String
+  campaign   Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
 }

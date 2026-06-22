@@ -37,6 +37,7 @@ export function Sidebar() {
       ? [
           { href: `/campaigns/${campaignId}`, label: "Visão Geral", icon: "📋" },
           { href: `/campaigns/${campaignId}/sheet`, label: "Minha Ficha", icon: "📜" },
+          { href: `/campaigns/${campaignId}/rolls`, label: "Rolagens", icon: "🎲" },
           { href: `/campaigns/${campaignId}/notes`, label: "Anotações", icon: "📝" },
           ...(campaignInfo.role === "GM"
             ? [{ href: `/campaigns/${campaignId}/members`, label: "Fichas dos Players", icon: "👥" }]
