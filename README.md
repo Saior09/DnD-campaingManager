@@ -1,73 +1,36 @@
-# React + TypeScript + Vite
+# D&D Campaign Manager
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+App para tocar campanhas de D&D 5e online: fichas de personagem, rolagem de dados compartilhada e ferramentas de mestre, tudo por campanha.
 
-Currently, two official plugins are available:
+## Funcionalidades
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Campanhas por código de convite.** Cada campanha tem um `inviteCode` único; quem cria vira `GM`, quem entra com o código vira `PLAYER`.
+- **Ficha de personagem (D&D 5e).** Atributos, perícias com proficiência/expertise, ataques, espaços de magia, bônus de proficiência, inspiração — uma ficha por jogador por campanha.
+- **Rolador de dados compartilhado.** Notação tipo `2d6+3`, `4d6kh3` (mantém os 3 maiores, pra gerar atributo), `/adv` e `/dis` (vantagem/desvantagem), rótulo opcional (`/r 2d8+5 Ataque`). Toda rolagem fica visível pra campanha inteira, com os dados individuais, os descartados e o total. Atualização por polling (busca rolagens novas desde o último timestamp), não websocket.
+- **Notas de sessão** (o mestre registra, visíveis a todos os membros) **e notas pessoais** (privadas, por jogador).
+- **Gestão de membros** da campanha, com papel de GM ou PLAYER.
 
-## React Compiler
+## Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Next.js 15 (App Router) + React 19 + TypeScript
+- Prisma + PostgreSQL
+- NextAuth (credentials: e-mail/senha com bcrypt, sessão JWT)
+- Tailwind CSS
 
-## Expanding the ESLint configuration
+## Como rodar localmente
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Variáveis de ambiente (`.env`):
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+DATABASE_URL=postgresql://usuario:senha@host:5432/banco
+NEXTAUTH_SECRET=uma-string-aleatoria-longa
+NEXTAUTH_URL=http://localhost:3000
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run db:push      # aplica o schema do Prisma no banco
+npm run dev           # http://localhost:3000
 ```
+
+`npm run build` já roda `prisma generate` antes do build do Next; `npm run start` roda `prisma db push` antes de subir em produção.
